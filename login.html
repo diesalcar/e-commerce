@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GreenVolt</title>
+    <!-- Importar estilos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Título de la página -->
+        <h2>Login</h2>
+        <!-- Mensaje de error (oculto por defecto) -->
+        <div id="error-message" class="error-message" style="display: none;">Correo electrónico o contraseña incorrectos.</div>
+        <!-- Formulario de inicio de sesión -->
+        <form action="./backend/controllers/LoginController.php" method="POST" id="login-form">
+            <div class="form-group">
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <!-- Botón para enviar el formulario -->
+            <button type="submit" class="btn-login">Acceder</button>
+        </form>
+        <!-- Enlaces para registrarse o volver a la tienda -->
+        <p class="register-option">¿No tienes una cuenta? <a href="./register.html">Regístrate</a></p>
+        <p class="back-to-store">¿Quieres volver a la tienda? <a href="./index.html">Volver a la tienda</a></p>
+    </div>
+    <!-- Script para mostrar el mensaje de error si hay un parámetro de error en la URL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('error') && urlParams.get('error') == '1') {
+                document.getElementById('error-message').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
